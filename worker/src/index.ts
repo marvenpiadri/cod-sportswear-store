@@ -196,7 +196,41 @@ export default {
 
     if (url.pathname === '/api/admin/auth-status' && request.method === 'GET') {
       const pin = await env.DB.prepare('SELECT pin FROM admin_pins LIMIT 1').first<{ pin: number | string }>();
-      return cors(json({ configured: pin != null, mode: 'database' }));
+      return cors(json({ configured: pin != null, mode: pin ? 'claimed' : 'unclaimed' }));
+    }
+
+    if (url.pathname === '/api/admin/login' && request.method === 'POST') {
+      let body: any;
+      try {
+        body = await request.json();
+      } catch {
+        return cors(json({ error: 'Invalid JSON' }, 400));
+      }
+      const pin = typeof body.pin === 'string' ? body.pin.trim() : String(body.pin ?? '').trim();
+      if (!/^[0-9]{4,8}$/.test(pin)) {
+        return cors(json({ error: 'Incorrect access PIN.' }, 401));
+      }
+      const synthetic = new Request(request.url, {
+        headers: { 'Authorization': `Bearer ${pin}`, 'CF-Connecting-IP': request.headers.get('CF-Connecting-IP') || 'unknown' },
+      });
+      const auth = await adminAuth(synthetic, env);
+      if (!auth.ok) return cors(auth.response!);
+      return cors(json({ token: pin, mode: 'claimed' }));
+    }
+
+    if (url.pathname === '/api/admin/setup-pin' && request.method === 'POST') {
+      let body: any;
+      try {
+        body = await request.json();
+      } catch {
+        return cors(json({ error: 'Invalid JSON' }, 400));
+      }
+      const pin = typeof body.pin === 'string' ? body.pin.trim() : String(body.pin ?? '').trim();
+      if (!/^[0-9]{4,8}$/.test(pin)) return cors(json({ error: 'PIN must be 4 to 8 digits.' }, 400));
+      const existing = await env.DB.prepare('SELECT pin FROM admin_pins LIMIT 1').first<{ pin: number | string }>();
+      if (existing) return cors(json({ error: 'Admin PIN is already configured.' }, 409));
+      await env.DB.prepare('INSERT INTO admin_pins (id, pin) VALUES (1, ?)').bind(pin).run();
+      return cors(json({ token: pin, mode: 'claimed' }, 201));
     }
 
     if (url.pathname === '/api/admin/d1-status' && request.method === 'GET') {
