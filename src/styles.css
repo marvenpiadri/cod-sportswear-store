@@ -3015,8 +3015,8 @@ button:disabled {
 
 /* Combined logo wordmark */
 .brand-wordmark { display:flex; flex-direction:column; line-height:0.92; justify-content:center; }
-.brand-name { font-weight:800; letter-spacing:0.06em; }
-.brand-sport { color:var(--accent-bronze, #F97316); font-size:0.68em; font-weight:700; letter-spacing:0.12em; text-transform:none; }
+.brand-name { color:#000000 !important; font-weight:800; letter-spacing:0.06em; }
+.brand-sport { color:var(--accent-bronze, #F97316) !important; font-size:0.68em; font-weight:700; letter-spacing:0.12em; text-transform:none; }
 .brand-mark .brand-wordmark { font-size:16px; }
 .gate-brand .brand-wordmark { font-size:15px; }
 .footer-logo { display:flex; align-items:center; gap:10px; }
