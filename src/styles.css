@@ -167,6 +167,8 @@ img {
 }
 
 .brand-mark {
+  display: inline-flex;
+  align-items: center;
   font-family: var(--font-sans);
   font-size: 17px;
   font-weight: 700;
@@ -175,6 +177,9 @@ img {
   flex-shrink: 0;
 }
 
+.brand-logo { display: block; width: auto; object-fit: contain; }
+.brand-logo-light { height: 42px; }
+.brand-logo-dark { height: 56px; }
 .brand-mark span {
   color: var(--accent-bronze);
   margin: 0 2px;
@@ -920,6 +925,7 @@ button:disabled {
   margin-bottom: 14px;
 }
 
+.footer-logo .brand-logo-dark { height: 56px; width: auto; }
 .footer-logo span {
   color: #F97316;
   margin-inline-start: 3px;
@@ -1759,6 +1765,8 @@ button:disabled {
   margin-bottom: 24px;
 }
 
+.gate-brand { display: flex; align-items: center; }
+.gate-brand .brand-logo-light { height: 42px; }
 .gate-brand {
   font-size: 15px;
   font-weight: 700;
@@ -1854,6 +1862,7 @@ button:disabled {
   border-bottom: 1px solid var(--line);
 }
 
+.crm-breadcrumb .brand-logo-light { height: 36px; }
 .crm-breadcrumb {
   display: flex;
   align-items: center;
