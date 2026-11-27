@@ -1054,9 +1054,9 @@ button:disabled {
   gap: 8px;
   height: 44px;
   padding: 0 18px;
-  background: #182A24;
-  color: #FAF9F6;
-  border: 1px solid rgba(250, 249, 246, 0.16);
+  background: #25D366;
+  color: #FFFFFF;
+  border: 1px solid #25D366;
   border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
@@ -1070,9 +1070,23 @@ button:disabled {
   left: 22px;
 }
 
-.whatsapp-float:hover {
-  background: #141413;
+ .whatsapp-float:hover {
+  background: #1DA851;
+  border-color: #1DA851;
   transform: translateY(-2px);
+}
+
+/* Make WhatsApp actions instantly recognizable */
+.hero-actions a.btn-secondary[href*="wa.me"],
+.receipt-actions a.btn-primary[href*="wa.me"] {
+  background: #25D366;
+  color: #FFFFFF;
+  border-color: #25D366;
+}
+.hero-actions a.btn-secondary[href*="wa.me"]:hover,
+.receipt-actions a.btn-primary[href*="wa.me"]:hover {
+  background: #1DA851;
+  border-color: #1DA851;
 }
 
 /* Footer Policy / Size Guide Modal */
