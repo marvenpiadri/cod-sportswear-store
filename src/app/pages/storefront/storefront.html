@@ -45,7 +45,7 @@
 
 <!-- Strictly 3-Zone Header -->
 <header class="store-header">
-  <a class="brand-mark" href="#top">MOKIKO<span>SPORT</span></a>
+  <a class="brand-mark" href="#top" aria-label="Mokiko Sport"><img class="brand-logo brand-logo-light" src="/assets/images/mokiko-black.png" alt="Mokiko Sport" /></a>
 
   <nav class="store-nav" [attr.aria-label]="isAr() ? 'القائمة الرئيسية' : 'Navigation principale'">
     <a href="#collection" (click)="$event.preventDefault(); selectCategoryAndScroll('All')">
@@ -422,7 +422,7 @@
   <div class="footer-grid">
     <!-- Col 1: Brand Summary, Language Switcher & Socials -->
     <div class="footer-col">
-      <div class="footer-logo">MOKIKO<span>SPORT</span></div>
+      <div class="footer-logo"><img class="brand-logo brand-logo-dark" src="/assets/images/mokiko-white.png" alt="Mokiko Sport" /></div>
       <p class="footer-desc">
         @if (isAr()) {
           ملابس رياضية عالية الجودة للتدريب والاستعمال اليومي. شحن سريع لجميع المدن المغربية مع الدفع عند الاستلام.
